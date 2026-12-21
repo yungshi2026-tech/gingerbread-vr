@@ -1,0 +1,304 @@
+{
+ "voice": "zh-TW-HsiaoChenNeural",
+ "lines": {
+  "card_house": {
+   "text": "哇，我們一起來裝飾薑餅屋吧！",
+   "files": [
+    "card_house_1.mp3",
+    "card_house_2.mp3",
+    "card_house_3.mp3"
+   ]
+  },
+  "card_icing": {
+   "text": "用糖霜畫畫，好好玩喔！",
+   "files": [
+    "card_icing_1.mp3",
+    "card_icing_2.mp3",
+    "card_icing_3.mp3"
+   ]
+  },
+  "card_stick": {
+   "text": "再把漂亮的飾品貼上去喔！",
+   "files": [
+    "card_stick_1.mp3",
+    "card_stick_2.mp3",
+    "card_stick_3.mp3"
+   ]
+  },
+  "card_time": {
+   "text": "你有兩分半喔，加油！",
+   "files": [
+    "card_time_1.mp3",
+    "card_time_2.mp3",
+    "card_time_3.mp3"
+   ]
+  },
+  "tut_done": {
+   "text": "哇，你學會了，好厲害喔！準備開始囉！",
+   "files": [
+    "tut_done_1.mp3",
+    "tut_done_2.mp3",
+    "tut_done_3.mp3"
+   ]
+  },
+  "tut1_hand": {
+   "text": "來，用手指捏一下，把星星抓起來吧！",
+   "files": [
+    "tut1_hand_1.mp3",
+    "tut1_hand_2.mp3",
+    "tut1_hand_3.mp3"
+   ]
+  },
+  "tut2_hand": {
+   "text": "把星星拿到屋子旁邊，放開手指，就貼上去囉！",
+   "files": [
+    "tut2_hand_1.mp3",
+    "tut2_hand_2.mp3",
+    "tut2_hand_3.mp3"
+   ]
+  },
+  "tut3_hand": {
+   "text": "現在選畫筆，捏住手指，畫一條糖霜線吧！",
+   "files": [
+    "tut3_hand_1.mp3",
+    "tut3_hand_2.mp3",
+    "tut3_hand_3.mp3"
+   ]
+  },
+  "tut1_pad": {
+   "text": "來，選這隻小手，按一下扳機，把星星抓起來吧！",
+   "files": [
+    "tut1_pad_1.mp3",
+    "tut1_pad_2.mp3",
+    "tut1_pad_3.mp3"
+   ]
+  },
+  "tut2_pad": {
+   "text": "把星星拿到屋子旁邊，放開扳機，就貼上去囉！",
+   "files": [
+    "tut2_pad_1.mp3",
+    "tut2_pad_2.mp3",
+    "tut2_pad_3.mp3"
+   ]
+  },
+  "tut3_pad": {
+   "text": "現在選畫筆，按住扳機，畫一條糖霜線吧！",
+   "files": [
+    "tut3_pad_1.mp3",
+    "tut3_pad_2.mp3",
+    "tut3_pad_3.mp3"
+   ]
+  },
+  "tut1_desktop": {
+   "text": "來，點一下星星，把它拿起來吧！",
+   "files": [
+    "tut1_desktop_1.mp3",
+    "tut1_desktop_2.mp3",
+    "tut1_desktop_3.mp3"
+   ]
+  },
+  "tut2_desktop": {
+   "text": "把星星移到屋子上，再點一下，就貼上去囉！",
+   "files": [
+    "tut2_desktop_1.mp3",
+    "tut2_desktop_2.mp3",
+    "tut2_desktop_3.mp3"
+   ]
+  },
+  "tut3_desktop": {
+   "text": "按二換成糖霜筆，按住滑鼠就可以畫囉！",
+   "files": [
+    "tut3_desktop_1.mp3",
+    "tut3_desktop_2.mp3",
+    "tut3_desktop_3.mp3"
+   ]
+  },
+  "all_done": {
+   "text": "哇，全部都佈置好了，你好厲害喔！",
+   "files": [
+    "all_done_1.mp3",
+    "all_done_2.mp3",
+    "all_done_3.mp3"
+   ]
+  },
+  "enter_house": {
+   "text": "來，我們一起走進屋子裡面吧！",
+   "files": [
+    "enter_house_1.mp3",
+    "enter_house_2.mp3",
+    "enter_house_3.mp3"
+   ]
+  },
+  "fill_frames": {
+   "text": "看看那些發光的框框，把飾品放進去吧！",
+   "files": [
+    "fill_frames_1.mp3",
+    "fill_frames_2.mp3",
+    "fill_frames_3.mp3"
+   ]
+  },
+  "merry": {
+   "text": "聖誕快樂！",
+   "files": [
+    "merry_1.mp3",
+    "merry_2.mp3",
+    "merry_3.mp3"
+   ]
+  },
+  "time_up": {
+   "text": "時間到囉，哇，好漂亮喔！",
+   "files": [
+    "time_up_1.mp3",
+    "time_up_2.mp3",
+    "time_up_3.mp3"
+   ]
+  },
+  "time_warn": {
+   "text": "快沒時間囉，加油加油！",
+   "files": [
+    "time_warn_1.mp3",
+    "time_warn_2.mp3",
+    "time_warn_3.mp3"
+   ]
+  },
+  "grown": {
+   "text": "哇，薑餅屋變得好大好大喔！",
+   "files": [
+    "grown_1.mp3",
+    "grown_2.mp3",
+    "grown_3.mp3"
+   ]
+  },
+  "fly_back": {
+   "text": "沒關係，飾品飛回桌上囉，再試一次！",
+   "files": [
+    "fly_back_1.mp3",
+    "fly_back_2.mp3",
+    "fly_back_3.mp3"
+   ]
+  },
+  "edge": {
+   "text": "小心喔，快到邊邊了！",
+   "files": [
+    "edge_1.mp3",
+    "edge_2.mp3",
+    "edge_3.mp3"
+   ]
+  },
+  "look_up": {
+   "text": "抬頭看！",
+   "files": [
+    "look_up_1.mp3",
+    "look_up_2.mp3",
+    "look_up_3.mp3"
+   ]
+  },
+  "pull_lever": {
+   "text": "哇，好大的拉桿！把它拉下來，點亮全小鎮的燈吧！",
+   "files": [
+    "pull_lever_1.mp3",
+    "pull_lever_2.mp3",
+    "pull_lever_3.mp3"
+   ]
+  },
+  "lights_on": {
+   "text": "哇，燈都亮起來了，好漂亮喔！",
+   "files": [
+    "lights_on_1.mp3",
+    "lights_on_2.mp3",
+    "lights_on_3.mp3"
+   ]
+  },
+  "praise": {
+   "text": "好棒喔！",
+   "files": [
+    "praise_1.mp3",
+    "praise_2.mp3",
+    "praise_3.mp3",
+    "praise_4.mp3",
+    "praise_5.mp3"
+   ]
+  },
+  "rest": {
+   "text": "哇，你已經玩好久了，我們休息一下，看看遠方，喝口水吧！",
+   "files": [
+    "rest_1.mp3",
+    "rest_2.mp3",
+    "rest_3.mp3"
+   ]
+  },
+  "pet_hi": {
+   "text": "嗨，我是小企鵝，我陪你一起玩喔！",
+   "files": [
+    "pet_hi_1.mp3",
+    "pet_hi_2.mp3",
+    "pet_hi_3.mp3"
+   ]
+  },
+  "hohoho": {
+   "text": "呵呵呵，聖誕快樂！",
+   "files": [
+    "hohoho_1.mp3"
+   ]
+  },
+  "confirm": {
+   "text": "哇，畫好了嗎？要去下一關囉！",
+   "files": [
+    "confirm_1.mp3",
+    "confirm_2.mp3",
+    "confirm_3.mp3"
+   ]
+  },
+  "press_button": {
+   "text": "欸，你用食指對著按鈕按一下，我們就可以點亮今天的聖誕煙火喔！",
+   "files": [
+    "press_button_1.mp3",
+    "press_button_2.mp3",
+    "press_button_3.mp3"
+   ]
+  },
+  "fireworks": {
+   "text": "哇，煙火好漂亮喔！",
+   "files": [
+    "fireworks_1.mp3",
+    "fireworks_2.mp3",
+    "fireworks_3.mp3"
+   ]
+  }
+ },
+ "byText": {
+  "裝飾薑餅屋": "card_house",
+  "擠糖霜畫畫": "card_icing",
+  "把飾品貼上去": "card_stick",
+  "你學會了！準備開始！": "tut_done",
+  "捏一下手指抓起星星": "tut1_hand",
+  "拿到屋子旁，放開手指貼上": "tut2_hand",
+  "選 🖌，捏住手指畫線": "tut3_hand",
+  "選 ✋，按扳機抓起星星": "tut1_pad",
+  "拿到屋子旁，放開扳機貼上": "tut2_pad",
+  "選 🖌，按住扳機畫線": "tut3_pad",
+  "點一下星星": "tut1_desktop",
+  "把星星貼到屋子上": "tut2_desktop",
+  "按 2 換糖霜筆，按住滑鼠畫": "tut3_desktop",
+  "全部佈置好了！": "all_done",
+  "走進屋子！": "enter_house",
+  "把飾品放進發光的框框！": "fill_frames",
+  "聖誕快樂！": "merry",
+  "時間到！好漂亮！": "time_up",
+  "快沒時間了": "time_warn",
+  "薑餅屋變大了！": "grown",
+  "飾品飛回桌上": "fly_back",
+  "小心！快到邊界了": "edge",
+  "抬頭看！": "look_up",
+  "拉下大拉桿": "pull_lever",
+  "燈都亮了": "lights_on",
+  "貼好了": "praise",
+  "休息一下": "rest",
+  "小企鵝": "pet_hi",
+  "呵呵呵，聖誕快樂！": "hohoho",
+  "你畫好了嗎？": "confirm",
+  "按下按鈕": "press_button",
+  "煙火好漂亮": "fireworks",
+  "你有兩分半！": "card_time"
+ }
+}

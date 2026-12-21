@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>聖誕薑餅屋</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+
+<!-- 桌機 HUD（VR 內改用屋子上方的 3D 面板） -->
+<div id="hud">
+  <div id="timer">⏱ 5:00</div>
+  <div id="heightLabel">高度 0</div>
+  <button id="muteBtn" title="靜音 (M)">🔊</button>
+  <button id="skipBtn" title="跳過導引">跳過導引 ⏭</button>
+  <div id="bigHint"></div>
+  <div id="introCard"><div id="introIco"></div><div id="introTxt"></div></div>
+  <!-- 左下角快捷欄（工具／顏色／飾品小格子）由 js/palette.js 建立 -->
+  <div id="help">WASD 移動　1 拿 2 畫 3 射 4 擦（Q/E 循環）　5~9 拿飾品　C 換色　Z 復原　R/F 調高度　←/→ 轉屋子　M 靜音　點畫面鎖定滑鼠（Esc 離開）</div>
+  <!-- 旁觀資訊列（給旁邊看投影的人）；小地圖 canvas 由 js/minimap.js 加進來 -->
+  <div id="spectator">已貼飾品 0 個｜糖霜 0 條｜剩 5:00</div>
+  <button id="nextBtn">下一步 ▶</button>
+  <div id="crosshair"></div>
+</div>
+<div id="debug"></div>
+
+<div id="startOverlay">
+  <div class="card">
+    <div class="tree">🎄</div>
+    <h1>聖誕薑餅屋</h1>
+    <p>用糖霜和飾品，把薑餅屋裝飾得漂漂亮亮！（全程約 6～7 分鐘）</p>
+    <button id="startBtn">開始 ▶</button>
+    <p class="small">戴上 Quest：按右下角「ENTER VR」　電腦：直接按開始</p>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<script>
+// v0.5：網路不穩時，只要有一個 js 沒載到，整個遊戲就不會啟動（也看不到 ENTER VR），畫面卻看不出來。
+// 20 秒後 main.js 還沒跑完（沒有 window.__gb）→ 顯示提示和「重新整理」按鈕。
+setTimeout(function () {
+  if (window.__gb) return;
+  var d = document.createElement('div');
+  d.style.cssText = 'position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:rgba(10,14,30,.92);color:#fff;font:800 28px sans-serif;text-align:center;padding:24px';
+  d.innerHTML = '<div>遊戲沒有載入完成（可能是網路不穩）</div><button style="font:800 30px sans-serif;padding:14px 40px;border-radius:40px;border:4px solid #fff3c4;background:#ff6a2d;color:#fff">重新整理 ⟳</button>';
+  d.querySelector('button').onclick = function () { location.reload(); };
+  document.body.appendChild(d);
+}, 20000);
+</script>
+</body>
+</html>

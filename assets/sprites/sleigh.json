@@ -1,0 +1,14 @@
+{
+ "frames": 12,
+ "fps": 16,
+ "cols": 4,
+ "rows": 3,
+ "cellW": 528,
+ "cellH": 277,
+ "frameW": 512,
+ "frameH": 261,
+ "pad": 8,
+ "sheetW": 2112,
+ "sheetH": 831,
+ "note": "原圖麋鹿在左、往左跑；遊戲裡左右翻轉成往 +X"
+}

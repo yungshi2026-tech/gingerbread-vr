@@ -1,0 +1,102 @@
+:root { --font: 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14203c; font-family: var(--font); color: #fff; user-select: none; }
+#app, #app canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud button { pointer-events: auto; font-family: var(--font); cursor: pointer; }
+#timer { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); padding: 6px 28px; border-radius: 28px; background: rgba(20,18,40,.72);
+  border: 4px solid #ffe9a8; font-size: 56px; font-weight: 800; color: #fff3c4; letter-spacing: 2px; }
+#timer.warn { color: #ff7a5c; border-color: #ff8a6b; animation: soft 1.2s ease-in-out infinite; }
+#heightLabel { position: absolute; top: 18px; right: 92px; padding: 6px 16px; border-radius: 18px; background: rgba(20,18,40,.6); font-size: 22px; font-weight: 700; }
+#bigHint { position: absolute; top: 24%; left: 50%; transform: translateX(-50%); display: none; align-items: center; gap: 18px; padding: 14px 34px;
+  border-radius: 36px; background: rgba(30,24,60,.82); border: 4px solid #ffd98a; font-size: clamp(22px, 3.4vw, 44px); font-weight: 800; width: max-content; max-width: min(92vw, 1100px); box-sizing: border-box; text-align: center; line-height: 1.25; }
+#bigHint.show { display: flex; animation: soft 1.9s ease-in-out infinite; }
+#bigHint .ico { font-size: 64px; line-height: 1; }
+@keyframes soft { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.05); } }
+/* 左下角快捷欄（js/palette.js）：第 1 列工具＋顏色、第 2 列飾品；角落小數字＝快捷鍵 */
+#palette { position: absolute; left: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; padding: 6px; border-radius: 12px;
+  background: rgba(20,18,40,.72); pointer-events: auto; transition: opacity .3s; }
+#palette.off { opacity: .45; }
+#palette .prow { display: flex; gap: 5px; min-height: 44px; }
+#hud .pcell { position: relative; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 2px solid rgba(255,255,255,.22); background: #3b3566;
+  color: #fff; font-size: 24px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+#hud .pcell:hover { background: #4d4588; }
+#hud .pcell.on { border: 3px solid #ffd98a; background: #5a4a9a; box-shadow: 0 0 8px #ffd98a88; }
+.pcell img { width: 32px; height: 32px; pointer-events: none; }
+.pcell.pcolor i { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; display: block; }
+.pcell .pkey { position: absolute; right: 3px; top: 1px; font-size: 10px; font-weight: 800; color: #fff3c4; text-shadow: 0 0 2px #000; pointer-events: none; }
+/* 按鍵說明：右下角（VR 按鈕上方、統計列下方），不和左下快捷欄重疊 */
+#help { position: absolute; right: 16px; bottom: 76px; font-size: 13px; opacity: .75; white-space: normal; text-align: right; line-height: 1.45; max-width: calc(100vw - 470px); text-shadow: 0 0 3px #000; } /* v0.2：會換行，不再壓到左下快捷欄 */
+@media (max-width: 860px) { #help { display: none; } }
+#nextBtn { display: none; position: absolute; left: 50%; bottom: 22%; transform: translateX(-50%); padding: 16px clamp(24px, 4vw, 52px); border: 6px solid #fff3c4; border-radius: 48px;
+  background: #ff6a2d; color: #fff; font-size: clamp(26px, 4vw, 52px); font-weight: 800; max-width: 90vw; box-sizing: border-box; text-align: center; white-space: nowrap; }
+#nextBtn.show { display: block; }
+#crosshair { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 6px #000a; opacity: .85; display: none; }
+#debug { position: fixed; left: 8px; top: 8px; z-index: 6; font: 13px monospace; background: rgba(0,0,0,.6); padding: 4px 8px; display: none; }
+body.debug #debug { display: block; }
+#startOverlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(10,16,40,.78); z-index: 5; }
+#startOverlay .card { text-align: center; padding: 30px 54px; border-radius: 40px; background: rgba(40,30,80,.9); border: 5px solid #ffd98a; }
+#startOverlay h1 { font-size: 64px; margin: 0 0 8px; }
+#startOverlay .tree { font-size: 90px; }
+#startOverlay p { font-size: 24px; margin: 8px 0 20px; }
+#startOverlay p.small { font-size: 16px; opacity: .7; margin-bottom: 0; }
+#startBtn { font-family: var(--font); padding: 14px 70px; border-radius: 44px; border: 6px solid #fff3c4; background: #ff6a2d; color: #fff; font-size: 48px; font-weight: 800; cursor: pointer; }
+/* ---- 第 2 段：靜音、跳過導引、介紹卡／倒數、旁觀資訊列、小地圖、VR 按鈕 ---- */
+#muteBtn { position: absolute; top: 12px; right: 16px; width: 62px; height: 62px; border-radius: 50%; border: 4px solid #ffe9a8; background: rgba(20,18,40,.72);
+  color: #fff; font-size: 30px; line-height: 1; padding: 0; }
+#muteBtn.off { border-color: #ff8a6b; }
+#skipBtn { display: none; position: absolute; top: 16px; left: 16px; padding: 10px 26px; border-radius: 30px; border: 4px solid #fff3c4; background: #5a4a9a;
+  color: #fff; font-size: 26px; font-weight: 800; }
+#skipBtn.show { display: block; }
+#introCard { display: none; position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); min-width: 460px; padding: 26px 60px 34px; text-align: center;
+  border-radius: 48px; background: rgba(40,30,80,.9); border: 6px solid #ffd98a; pointer-events: none; }
+#introCard.show { display: block; animation: cardIn .45s ease-out, cardSoft 2.4s ease-in-out .45s infinite; }
+#introIco { font-size: 150px; line-height: 1.15; }
+#introTxt { font-size: clamp(30px, 4.6vw, 64px); font-weight: 800; width: max-content; max-width: 80vw; line-height: 1.25; }
+#introCard.big { min-width: 300px; padding: 10px 60px; }
+#introCard.big #introIco { font-size: 260px; font-weight: 800; color: #fff3c4; }
+#introCard.big #introTxt { display: none; }
+@keyframes cardIn { from { opacity: 0; transform: translate(-50%, -50%) scale(.8); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes cardSoft { 0%,100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.04); } }
+#spectator { position: absolute; right: 16px; bottom: 150px; padding: 8px 18px; border-radius: 18px; background: rgba(20,18,40,.7); font-size: clamp(14px, 1.6vw, 20px); font-weight: 700; max-width: 92vw; }
+/* 小地圖：左上角、在「跳過導引」按鈕下方（避開上方中央計時器） */
+#minimap { position: absolute; left: 14px; top: 84px; width: 180px; height: 180px; }
+/* three.js 的 VRButton（ENTER VR / VR NOT SUPPORTED）：移到右下角，不要壓到左下快捷欄 */
+#VRButton { left: auto !important; right: 16px !important; bottom: 16px !important; }
+/* ---- 第 3 段：收尾的成果照卡片（拍立得＋糖霜相框） ---- */
+#photoCard { display: none; position: absolute; right: 18px; top: 50%; transform: translateY(-50%) rotate(2deg); width: min(360px, 30vw); max-height: 90vh; overflow: hidden; box-sizing: border-box; padding: 14px 14px 16px; text-align: center;
+  border-radius: 22px; background: #fbf8f2; border: 6px dotted #ff8fb8; box-shadow: 0 8px 28px #0008; color: #7a3b1c; pointer-events: auto; }
+#photoCard.show { display: block; animation: photoIn .6s ease-out; }
+#photoCard .title { font-size: clamp(18px, 2.2vw, 30px); font-weight: 800; color: #c8281f; margin-bottom: 8px; }
+#photoCard img { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 8px; background: #1c2a4a; }
+#photoCard .cap { font-size: 20px; font-weight: 800; margin: 8px 0 10px; }
+#photoCard .save { display: inline-block; padding: 8px 26px; border-radius: 26px; border: 4px solid #fff3c4; background: #ff6a2d; color: #fff; font-size: 22px; font-weight: 800; text-decoration: none; cursor: pointer; }
+@keyframes photoIn { from { opacity: 0; transform: translateY(-46%) rotate(2deg) scale(.9); } to { opacity: 1; transform: translateY(-50%) rotate(2deg) scale(1); } }
+
+/* v0.3 第 7 項：貼成功時「已貼飾品」資訊列跳動 */
+#spectator.pop { animation: infoPop .5s ease-out; }
+@keyframes infoPop { 0% { transform: scale(1); background: rgba(20,18,40,.7); } 35% { transform: scale(1.3); background: rgba(255,200,60,.85); color: #3a1c06; } 100% { transform: scale(1); background: rgba(20,18,40,.7); } }
+
+/* v0.3 第 14 項：快捷欄「我畫好了」（字多就縮小、左右至少 8 px）、變灰、左下角小齒輪 */
+#hud .pcell .plabel { font-size: 14px; font-weight: 800; white-space: nowrap; max-width: calc(100% - 16px); overflow: hidden; display: block; margin-top: 3px; }
+#hud .pcell .plabel.long { font-size: 12px; letter-spacing: -0.5px; }
+#hud .ptool { flex-direction: column; }
+#hud .pcell.dis, #hud .pcell:disabled { opacity: .3; cursor: default; background: #3b3566; }
+#palette .prow.pgear { min-height: 0; margin-top: 10px; }
+#hud .pcell.pgearbtn { width: 28px; height: 28px; font-size: 17px; border-radius: 7px; }
+/* 確認框／大人選單（js/menu.js）：置中奶油色卡片；大人選單時背景變暗 */
+#gbMenu { display: none; position: fixed; inset: 0; z-index: 4; pointer-events: auto; align-items: center; justify-content: center; background: rgba(10,10,30,.18); }
+#gbMenu.show { display: flex; }
+#gbMenu.show.hide { display: none; }
+#gbMenu.dim { background: rgba(10,10,30,.55); }
+#gbMenu .gbm-card { width: min(520px, 92vw); padding: 24px clamp(16px, 4vw, 40px) 28px; border-radius: 26px; background: #fff6e3; color: #5a3a20; text-align: center; box-shadow: 0 10px 34px #0009; box-sizing: border-box; }
+#gbMenu .gbm-title { font-size: clamp(22px, 3.2vw, 32px); font-weight: 800; margin-bottom: 16px; white-space: nowrap; overflow: hidden; }
+#gbMenu .gbm-btns { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+#hud #gbMenu .gbm-btn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 380px; min-height: 64px; padding: 10px 8%; border: none; border-radius: 18px;
+  font-size: clamp(18px, 2.6vw, 26px); font-weight: 800; white-space: nowrap; overflow: hidden; box-sizing: border-box; box-shadow: 0 3px 0 #0002; }
+#hud #gbMenu .gbm-btn:hover { filter: brightness(1.08); outline: 4px solid #ffd77a; }
+#gbMenu .gbm-btn span { overflow: hidden; text-overflow: clip; max-width: 100%; }
+#gbMenu .gbm-ring { width: 40px; height: 40px; flex: none; }
+
+#photoCard .replay { display: block; margin: 6px auto 0; padding: 10px 28px; border-radius: 30px; border: 4px solid #fff3c4; background: #ff6a2d; color: #fff; font-size: clamp(18px, 1.6vw, 24px); font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; max-width: 100%; box-sizing: border-box; }
+#photoCard .replay:hover { background: #ff8a4d; }
